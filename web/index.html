@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PeopleDesk · Employee explorer</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1-2 2.3M12 17h.01"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M5 20v-7h3v7zm6 0V5h3v15zm6 0V9h3v11z"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0m0-15a3.5 3.5 0 0 1 0 6.8m2 2a6 6 0 0 1 4 6"/></symbol>
+  <symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-9m-7 0h7v7"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</svg>
+<header><div class="wrap head">
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#076957"/><circle cx="14" cy="12" r="4" fill="white"/><circle cx="24" cy="14" r="3.2" fill="#a6ebc9"/><path d="M17 26a7 7 0 0 1 14 0Z" fill="#a6ebc9"/><path d="M5 26a9 9 0 0 1 18 0Z" fill="white"/></svg>PeopleDesk</div>
+  <span id="status">Connecting…</span><button id="helpButton"><svg class="icon"><use href="#help"/></svg>Help</button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Ask about your team</h1>
+    <p>Find employees, compare salaries and explore departments.</p>
+    <form id="ask">
+      <svg class="icon"><use href="#search"/></svg>
+      <input id="question" aria-label="Ask an employee question" maxlength="240" required placeholder="Who is the highest-paid employee in IT?" autocomplete="off">
+      <button class="primary" id="submit">Ask <svg class="icon"><use href="#arrow"/></svg></button>
+    </form>
+  </section>
+  <div id="starters" aria-label="Example questions">
+    <span>Try asking</span>
+    <button data-example="5"><svg class="icon"><use href="#trend"/></svg>Top 3 earners in IT</button>
+    <button data-example="1"><svg class="icon"><use href="#people"/></svg>Headcount by department</button>
+    <button data-example="2"><svg class="icon"><use href="#bars"/></svg>Average salary in Finance</button>
+    <button data-example="3"><svg class="icon"><use href="#pin"/></svg>Hyderabad team</button>
+  </div>
+  <section id="result" hidden aria-live="polite">
+    <div class="row"><h2 id="answer"></h2><button id="clear" aria-label="Close answer"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div id="matches"></div>
+    <details id="details"><summary>View SQL</summary><pre id="sql"></pre></details>
+  </section>
+  <section class="directory">
+    <div class="row toolbar">
+      <h2>Employee directory <span id="count"></span></h2>
+      <div class="filters">
+        <label class="field"><svg class="icon"><use href="#search"/></svg><input aria-label="Search directory" placeholder="Search employees" type="search" id="searchBox"></label>
+        <label class="field"><select id="department" aria-label="Filter by department"><option value="">All departments</option></select><svg class="icon"><use href="#down"/></svg></label>
+      </div>
+    </div>
+    <div class="panel"><div id="directory" class="scroll"></div>
+      <div class="row pager"><span id="range"></span><div class="buttons"><button id="prev" aria-label="Previous page"><svg class="icon"><use href="#left"/></svg></button><span id="page"></span><button id="next" aria-label="Next page"><svg class="icon"><use href="#right"/></svg></button></div></div>
+    </div>
+  </section>
+  <footer>Fictional employee data &nbsp;·&nbsp; Annual salaries in INR &nbsp;·&nbsp; Read-only access</footer>
+</main>
+<dialog id="guide">
+  <div class="row"><h2>What can I ask?</h2><button id="dismiss" aria-label="Close help"><svg class="icon"><use href="#close"/></svg></button></div>
+  <p>Choose a question, edit it if you like, then click Ask or press Enter. You can change the names, cities, departments and salary amounts. This version uses predefined question patterns.</p>
+  <div id="examples"></div>
+</dialog>
+</body>
+</html>
