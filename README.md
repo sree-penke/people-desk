@@ -37,6 +37,8 @@ The current version recognizes specific English patterns, with one city or depar
 
 ## Follow a question through the code
 
+For a beginner-friendly explanation of the architecture and technology decisions, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
 1. `main.py` accepts a terminal question. In browser mode, `web/index.html`, `app.css`, `illustration.svg` and `app.js` provide the interface. `server.py` passes the question to the same Python function via a local HTTP endpoint.
 2. `agent.py` recognizes the question and chooses a predefined SQL query. For the highest-paid IT employee, it filters the IT department, calculates its maximum salary, then finds everyone earning that amount. It passes the filter value separately from the SQL text.
 3. `db_connection.py` uses SQLAlchemy to open a read-only SQLite connection. SQLite stores data in `company.db`, so no database server is required. The application executes the query and formats the returned records.
